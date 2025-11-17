@@ -15,7 +15,7 @@ else:
 ### Importing random module
 import random
 ### Importing the module I created
-import johnthan_module
+# import johnthan_module
 
 # ### Selects a random number between 0 and 5
 # random_num = random.randint(0, 5)
