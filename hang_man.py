@@ -1,41 +1,38 @@
-### Creating hang man
-## 1 Import random module
 import random
-### 2 Regular expression module to find letter position in string
-import re
+word_list = ["aardvark", "baboon", "camel"]
 
-from thonny_for_loop_test import guessed_word
+chosen_word = random.choice(word_list)
+print(chosen_word)
 
-list_of_works =["hello", "bye"]
-### 2 Randomly choose a word from the list
-guessed_word = (random.choice(list_of_works))
-### 4 Length of letter on text
-length_of_guessed_word = len(guessed_word)
-### 5 Space container
-space_container = ""
-### 5 Count Get spaces to ad
-for x in range(0,length_of_guessed_word):
-    space_container = space_container + "_"
-#print(space_container)
+# TODO-1: Create a "placeholder" with the same number of blanks as the chosen_word
 
-### 3 Display hangman text
-### 4 Display word to guess text
-print("Word to guess: " + space_container)
-### 4 Ask user for letter input
-letter_guess = input("Guess a letter: ")
-### 5 When guessed right conditional statement
-for x in range (0,length_of_guessed_word):
-    if letter_guess in guessed_word:
-        print("Correct.")
-        ### Find letter postion
-        position = guessed_word.find(letter_guess)
-        ### Since strings are immutable change to list
-        space_container = list(space_container)
-        ### Put the letter position in guess
-        space_container[position] = letter_guess
-        ###  Convert back to string
-        space_container =''.join(space_container)
-        print(space_container)
-        continue
-else:
-    print("You guessed a, that's not in the word. You lose a life.")
+guess = input("Guess a letter: ").lower()
+## 1 Create placeholder for guessed word
+placeholder = ""
+## 2 Add the amount of letter space for the guessed word
+for x in range(0,len(chosen_word)):
+    placeholder = placeholder + "_"
+print(placeholder)
+## 3 Asking user to guess a letter
+guess = input("Guess a letter: ").lower()
+# TODO-2: Create a "display" that puts the guess letter in the right positions and _ in the rest of the string.
+## 4 Represents the index position of the correct chosen letter each time in the loop
+loop_cycle = 0
+for letter in chosen_word:
+    if letter == guess:
+        ## Count the instances of the letter shown
+        guess_number_instances = chosen_word.count(guess)
+        ## Find position in the letter
+        position = loop_cycle
+        ## Since strings are immutable change chosen word to list
+        placeholder = list(placeholder)
+        ## Put letter position in guess
+        placeholder[position] = letter
+        ## Convert back to string
+        placeholder = ''.join(placeholder)
+        loop_cycle += 1
+    ### letter seen more than once case
+    else:
+        loop_cycle += 1
+print(placeholder)
+
