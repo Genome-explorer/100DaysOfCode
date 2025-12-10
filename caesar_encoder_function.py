@@ -12,11 +12,16 @@ encrypt = []
 original_index = []
 ###  New index number position after encryption
 new_index = []
+symbol_or_space = []
 ### Create shift function that takes in two parameters( letters, and numbers)
 def casear_encrytpion(message,shift_number):
     ### Identifies letter position in list and shifts position
     ## by user specified shift and puts value into a list
     for x in message:
+        if x not in letter_list :
+            new_index.append(x)
+            symbol_or_space.append(x)
+            continue
         ## Finds position of b in letter list
         if x in letter_list:
             ### Store index original index
@@ -28,6 +33,9 @@ def casear_encrytpion(message,shift_number):
     ### Selecting the new letters based on the shift number position
     ## and then placing them in a list as output
     for x in new_index:
+        if x in symbol_or_space:
+            encrypt.append(x)
+            continue
         ## Store letter in list in encrypt list
         encrypt_position_letter = letter_list[x]
         ### Add the letter to encryption list
@@ -40,6 +48,7 @@ def casear_encrytpion(message,shift_number):
     encrypt.clear()
     original_index.clear()
     new_index.clear()
+    symbol_or_space.clear()
     scrambled_message = None
 
 
