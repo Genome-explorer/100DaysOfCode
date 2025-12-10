@@ -46,5 +46,5 @@ while ready_to_encrpyt_decrpyt == True:
         else:
             ready_to_encrpyt_decrpyt = False
 
-    else:
+    elif decision !="encode" and decision != "decode":
         print("User choose 'encode' or 'decode'!")

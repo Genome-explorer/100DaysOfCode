@@ -1,41 +1,30 @@
-### Contains list of letters
-#letter_list = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
-letter_list = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z','a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
-### Contains list of numbers for shift
-shift_number_list = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+alphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
 
-## Example message
-message = "hellocoders"
-shift_number = 9
-scrambled_message = ''
-decrypt = []
-### Orginial index number position of letters from message in letter_list
-orginial_index = []
-###  New index number position after decryption
-new_index = []
+direction = "decode"
+text = "ifmmp"
+shift = 1
 
-def decode_message(message,shift_number):
-    ### Identifies letter position in list and shifts position
-    ## by user specified shift and puts value into a list
-    for x in message:
-        ## Finds position of b in letter list
-        if x in letter_list:
-            ### Store index original index
-            index = letter_list.index(x)
-            orginial_index.append(index)
-            ## Add shift number to each letter index
-            encrypt_shift = index - shift_number
-            new_index.append(encrypt_shift)
-    ### Selecting the new letters based on the shift number position
-    ## and then placing them in a list as output
-    for x in new_index:
-        ## Store letter in list in encrypt list
-        encrypt_position_letter = letter_list[x]
-        ### Add the letter to encryption list
-        decrypt.append(encrypt_position_letter)
-        ### Convert list into string
-    ### Cast to string output encrypted message
-    scrambled_message = ''.join(decrypt)
-    print(scrambled_message)
+def casear(direction,text,shift):
+    if direction == "decode":
+# TODO-1: Create a function called 'decrypt()' that takes 'original_text' and 'shift_amount' as inputs.
+        # TODO-2: Inside the 'decrypt()' function, shift each letter of the 'original_text' *backwards* in the alphabet
+        #  by the shift amount and print the decrypted text.
+            cipher_text = ""
+            for letter in text:
+                new_index = alphabet.index(letter) - shift
+                if new_index > 25:
+                    new_index = new_index - 26
+                cipher_text += alphabet[new_index]
+            print(f"Here is the decoded result: {cipher_text}")
+    # TODO-3: Combine the 'encrypt()' and 'decrypt()' functions into one function called 'caesar()'.
+    #  Use the value of the user chosen 'direction' variable to determine which functionality to use.
+    if direction == "encode":
+            cipher_text = ""
+            for letter in text:
+                new_index = alphabet.index(letter) + shift
+                if new_index > 25:
+                    new_index = new_index - 26
+                cipher_text += alphabet[new_index]
+            print(f"Here is the encoded result: {cipher_text}")
 
-decode_message('dguve',9)
+casear(direction,text,shift)
