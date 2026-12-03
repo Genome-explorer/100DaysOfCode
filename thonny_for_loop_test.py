@@ -11,7 +11,7 @@ def is_leap_year(year):
     if year % 100 and year % 400 == 0:
         y = 1
     if year % 4 == 0 and year % 100 == 0 and year % 400 == 0:
-        z == 1
+        z = 1
     if x == 1:
         return True
     if y == 1:
@@ -22,3 +22,7 @@ def is_leap_year(year):
         return False
 year = 2000
 print(is_leap_year(year))
+https://github.com/Genome-explorer/100DaysOfCode/
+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
+
+git remote set-url origin https://Genome-explorer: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@github.com/Genome-explorer/100DaysOfCode.git
