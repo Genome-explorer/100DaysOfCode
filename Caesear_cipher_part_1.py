@@ -22,4 +22,4 @@ def encrypt(original_text, shift_amount):
 
 # TODO-3: Call the 'encrypt()' function and pass in the user inputs. You should be able to test the code and encrypt a
 #  message.
-encrypt(original_text= "zion", shift_amount=9)
+encrypt(original_text= original_text, shift_amount= shift_amount)
