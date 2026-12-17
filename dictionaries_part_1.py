@@ -1,6 +1,9 @@
 ### Practice using  dictionaries
 ### Creating dictionary
-friends_anime = {"zion":"Gundam","oscar":"air gear", "jadan":"bleach"}
+friends_anime = {"zion":"Gundam",
+                 "oscar":"air gear",
+                 "jadan":"bleach",
+}
 ## Displaying the value for zion key
 print(friends_anime["zion"])
 
