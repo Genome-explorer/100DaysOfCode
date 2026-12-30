@@ -36,7 +36,7 @@ while more_bids == True:
     bid_1 = int(input("What's your bid?: $"))
     bids[name_1] = bid_1
     ## Ask if there's more bidders
-    more_biders = input("Are there any other bidders? Type 'yes' or 'no'. \n")
+    more_biders = input("Are there any other bidders? Type 'yes' or 'no'. \n").lower()
     if more_biders == "yes":
         for space in range(0,25):
             print(f"\n")
